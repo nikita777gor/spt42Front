@@ -1,0 +1,13 @@
+---
+description: Переиспользование UI и компонентов для масштабирования фронтенда
+alwaysApply: true
+---
+
+# UI и компоненты
+
+- Новые экраны и формы строить из существующих примитивов в `src/components/ui/` (`UiFormWorkPanel`, `UiFormSection`, `UiFormField`, `UiFormActionsBar`, `UiSubmitButton`, `UiFormTextInput`, `UiFormTextarea`, `UiRoundedSelect`, `UiInlineAlert`, `UiConfirmModal`, `UiPageHeader`, `UiToastStack`, и т.д.), а не дублировать разметку daisyUI «с нуля» в представлениях.
+- Краткие глобальные уведомления (успех/ошибка операций) — `useToast()` + стор `src/stores/toast.js`; `UiToastStack` уже в `App.vue`, не дублировать.
+- Каркас «сайдбар + контент» для залогиненной зоны — `src/components/layout/AuthenticatedShell.vue` (сетка 16rem + `minmax`), не собирать заново в `App.vue`.
+- Общие классы полей — `src/constants/formControls.js`; кнопки — `src/constants/daisyUi.js`.
+- Бизнес-логику форм по возможности выносить в `composables/`, представление оставлять тонким.
+- Если не хватает примитива — расширить существующий UI-компонент или добавить новый в `src/components/ui/` с тем же стилем и документацией в комментарии, затем использовать его везде, где паттерн повторяется.

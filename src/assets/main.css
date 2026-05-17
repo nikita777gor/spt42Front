@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* Только своя тема: меньше CSS, предсказуемый бренд. */
+@plugin "daisyui" {
+  themes: kurs --default;
+}
+
+@plugin "daisyui/theme" {
+  name: "kurs";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  /* Светлый фон с лёгким зелёным «бумажным» оттенком */
+  --color-base-100: oklch(99% 0.008 155);
+  --color-base-200: oklch(96% 0.014 155);
+  --color-base-300: oklch(90% 0.022 155);
+  --color-base-content: oklch(24% 0.045 155);
+
+  /* Основные действия — тёмно-зелёный */
+  --color-primary: oklch(30% 0.09 152);
+  --color-primary-content: oklch(98% 0.01 155);
+
+  /* Вторичный UI — приглушённый зелёно-серый */
+  --color-secondary: oklch(42% 0.055 152);
+  --color-secondary-content: oklch(98% 0.008 155);
+
+  /* Акценты (чипы, второстепенные CTA) */
+  --color-accent: oklch(58% 0.12 152);
+  --color-accent-content: oklch(99% 0.01 155);
+
+  --color-neutral: oklch(30% 0.02 155);
+  --color-neutral-content: oklch(97% 0.01 155);
+
+  --color-info: oklch(58% 0.12 240);
+  --color-info-content: oklch(99% 0.02 240);
+
+  --color-success: oklch(48% 0.12 152);
+  --color-success-content: oklch(99% 0.01 155);
+
+  --color-warning: oklch(82% 0.14 85);
+  --color-warning-content: oklch(28% 0.06 85);
+
+  /* Удаление и опасные действия — явный красный (btn-error) */
+  --color-error: oklch(50% 0.22 27);
+  --color-error-content: oklch(99% 0.01 27);
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply min-h-dvh antialiased;
+  }
+}
